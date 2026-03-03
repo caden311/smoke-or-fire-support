@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smoke or Fire — Support</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f0f1a;
+      --surface:   #1a1a2e;
+      --border:    #2a2a4a;
+      --accent:    #e74c3c;
+      --accent2:   #c0392b;
+      --text:      #e8e8f0;
+      --muted:     #9090b0;
+      --max-w:     720px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f3460 100%);
+      text-align: center;
+      padding: 64px 24px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      list-style: none;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    nav a {
+      display: block;
+      padding: 14px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    /* ── Main ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    section {
+      padding-top: 60px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 28px 0 8px;
+      color: #ff8a80;
+    }
+
+    p { margin-bottom: 14px; color: var(--text); }
+
+    /* ── How to Play cards ── */
+    .rounds {
+      display: grid;
+      gap: 16px;
+    }
+
+    .round-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .round-card .round-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .round-card h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .round-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* ── Pyramid callout ── */
+    .pyramid-callout {
+      background: linear-gradient(135deg, #1a0a2e, #0f3460);
+      border: 1px solid #3a3a6a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .pyramid-callout h3 { margin: 0 0 8px; color: #bb86fc; font-size: 18px; }
+    .pyramid-callout p  { margin: 0; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-item .q {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .faq-item .a { color: var(--muted); margin: 0; font-size: 15px; }
+
+    /* ── Privacy ── */
+    #privacy { scroll-margin-top: 60px; }
+
+    .privacy-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .privacy-block h3 { margin: 0 0 10px; color: var(--text); font-size: 16px; }
+    .privacy-block p, .privacy-block ul { color: var(--muted); font-size: 15px; }
+    .privacy-block ul { padding-left: 20px; }
+    .privacy-block li { margin-bottom: 6px; }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-box p { color: var(--muted); margin-bottom: 20px; }
+
+    .email-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .email-btn:hover { background: var(--accent2); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🃏</div>
+  <h1>Smoke or Fire</h1>
+  <p>The classic drinking card game, on your phone.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#how-to-play">How to Play</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#privacy">Privacy Policy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ── How to Play ── -->
+  <section id="how-to-play">
+    <h2>How to Play</h2>
+    <p>Smoke or Fire is a turn-based card game for groups of 2–10 players. The game has two phases: four rounds of guessing, followed by the Pyramid.</p>
+
+    <div class="rounds">
+      <div class="round-card">
+        <div class="round-label">Round 1</div>
+        <h3>Smoke or Fire?</h3>
+        <p>Guess whether the next card will be red (Fire) or black (Smoke). Wrong? Drink.</p>
+      </div>
+      <div class="round-card">
+        <div class="round-label">Round 2</div>
+        <h3>Higher or Lower?</h3>
+        <p>Will your new card be higher or lower than your first card? Ace is always high.</p>
+      </div>
+      <div class="round-card">
+        <div class="round-label">Round 3</div>
+        <h3>Inside or Outside?</h3>
+        <p>Will your new card fall inside or outside the range of your first two cards?</p>
+      </div>
+      <div class="round-card">
+        <div class="round-label">Round 4</div>
+        <h3>Guess the Suit</h3>
+        <p>Pick a suit — Hearts, Diamonds, Clubs, or Spades. One in four chance!</p>
+      </div>
+    </div>
+
+    <div class="pyramid-callout">
+      <h3>⬡ The Pyramid</h3>
+      <p>After all four rounds, 9 cards are arranged in a diamond pattern (rows of 1‑2‑3‑2‑1). Cards are revealed one row at a time. Each row alternates between <strong>Give</strong> and <strong>Take</strong> drinks. If a revealed card matches one in your hand, you dish out (or receive) drinks equal to the row number. The deeper into the pyramid, the higher the stakes.</p>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section id="faq">
+    <h2>FAQ</h2>
+
+    <div class="faq-item">
+      <p class="q">How many players can join a game?</p>
+      <p class="a">The game supports 2 to 10 players.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">How does multiplayer work?</p>
+      <p class="a">One player hosts a room and shares the 4-digit code with friends. Everyone joins on their own device. The host's phone acts as the game controller — all state is synced in real time so everyone sees the same game.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">Do all players need to be on the same Wi-Fi?</p>
+      <p class="a">No. Multiplayer works over the internet, so players can join from anywhere as long as they have an internet connection.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">Can I play solo / offline?</p>
+      <p class="a">Yes. Local mode runs entirely on one device with no internet required. Just add players on the home screen and go.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">What does "Inside" mean when my two cards are the same value?</p>
+      <p class="a">If your first two cards share the same value, any card drawn is considered <em>Outside</em>, since there is no range to fall inside.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">The card didn't flip / my guess didn't register. What should I do?</p>
+      <p class="a">Check your internet connection and try again. If the problem persists, close and reopen the app. If you're the host, restarting the room usually resolves sync issues.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="q">How do I report a bug or request a feature?</p>
+      <p class="a">Email us at <a href="mailto:cadendeveloper@gmail.com" style="color:#ff8a80;">cadendeveloper@gmail.com</a> with a description of the issue and your device model/iOS version.</p>
+    </div>
+  </section>
+
+  <!-- ── Privacy Policy ── -->
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p style="color:var(--muted); font-size:14px;">Last updated: March 2026</p>
+
+    <div class="privacy-block">
+      <h3>Overview</h3>
+      <p>Smoke or Fire ("the app", "we", "us") is developed by an independent developer. We are committed to protecting your privacy. This policy explains what data is collected, how it is used, and your choices.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Data We Collect</h3>
+      <p>We collect minimal data necessary to operate the app:</p>
+      <ul>
+        <li><strong>Player names</strong> — entered by you during game setup; stored temporarily in Firebase Realtime Database for the duration of a multiplayer session and deleted when the room closes.</li>
+        <li><strong>Device identifier</strong> — a random ID generated per session for multiplayer room management. Not tied to your Apple ID or personal identity.</li>
+      </ul>
+      <p>We do <strong>not</strong> collect names, emails, phone numbers, or any account information.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Advertising (Google AdMob)</h3>
+      <p>The app displays ads served by Google AdMob. AdMob may collect and use data to serve personalized ads, including:</p>
+      <ul>
+        <li>Your device's advertising identifier (IDFA on iOS)</li>
+        <li>Approximate location (country/region)</li>
+        <li>Device and app usage information</li>
+      </ul>
+      <p>On iOS, the app requests your permission via Apple's App Tracking Transparency (ATT) prompt before accessing your IDFA. If you decline, only non-personalized ads are shown. You can change this at any time in <strong>Settings → Privacy & Security → Tracking</strong>.</p>
+      <p>For more information, see <a href="https://policies.google.com/privacy" style="color:#ff8a80;" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Firebase (Google)</h3>
+      <p>Multiplayer rooms use Firebase Realtime Database, a Google service. Game state (player names, card data) is temporarily stored in Firebase only while a multiplayer room is active. Data is not used for profiling or advertising purposes. See <a href="https://firebase.google.com/support/privacy" style="color:#ff8a80;" target="_blank" rel="noopener">Firebase's privacy documentation</a> for details.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Children's Privacy</h3>
+      <p>Smoke or Fire is intended for users aged 17 and older. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Data Retention &amp; Deletion</h3>
+      <p>Multiplayer session data (player names, game state) is automatically deleted from Firebase when a room is closed or after a period of inactivity. We do not retain any personal data beyond individual game sessions. To request deletion of any data associated with your session, contact us at the email below.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Changes to This Policy</h3>
+      <p>We may update this policy from time to time. Changes will be posted on this page with an updated date. Continued use of the app after changes constitutes acceptance of the revised policy.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>Contact</h3>
+      <p>Questions about this privacy policy? Email <a href="mailto:cadendeveloper@gmail.com" style="color:#ff8a80;">cadendeveloper@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <h2>Contact &amp; Support</h2>
+    <div class="contact-box">
+      <p>Have a question, found a bug, or want to share feedback? We'd love to hear from you. Response time is typically within 48 hours.</p>
+      <a class="email-btn" href="mailto:cadendeveloper@gmail.com">cadendeveloper@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Smoke or Fire &nbsp;·&nbsp; <a href="#privacy">Privacy Policy</a></p>
+</footer>
+
+</body>
+</html>
